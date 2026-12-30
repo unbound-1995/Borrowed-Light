@@ -13,7 +13,7 @@ static void roam(int type,int x,int z,int r,Fn fn){ for(int q=0;q<40&&blocked(x,
 static void prop(int type,int x,int z,int face){ add(type,x,z,face,K_PROP,0); }
 static void foe(int type,int x,int z,int enc){ int id=foeid++; if(gone>>id&1)return; int i=add(type,x,z,0,K_FOE,0); O[i].enc=enc; O[i].hx=x; O[i].hz=z; E[i].slot=-1; E[i].pose=0; O[i].fn=(Fn)(u32)id; }
 static void on(int x,int z,int r,Fn f){ if(nt<14)trig[nt++]=(Trig){x,z,r,f}; }
-static void fieldtop(const char*t,int n){ int i=0; for(;t[i]&&i<43;i++)bn2[i]=t[i]; bn2[i]=0; bnt=n; rect(&TOP,0,0,240,24,0); int w=textw(bn2); slab(&TOP,120-w/2-11,3,w+20,13,4,3,6); text(&TOP,120-w/2,6,bn2,1); topup=1; }
+static void fieldtop(const char*t,int n){ int i=0; for(;t[i]&&i<43;i++)bn2[i]=t[i]; bn2[i]=0; bnt=n; rect(&TOP,0,0,240,24,0); int w=textw(bn2),x=120-w/2-11; slab(&TOP,x,3,w+20,13,4,3,6); rect(&TOP,x+3,4,1,11,8); text(&TOP,120-w/2,6,bn2,1); topup=1; }
 static void titletop(const char*t,int n){ fieldtop(t,n); int w=textw(t); slab(&TOP,120-w/2-13,2,w+24,15,9,14,8); text(&TOP,120-w/2,6,t,1); topup=1; }
 static void goal(const char*t,int x,int z){ goalt=t; goalx=x; goalz=z; goalon=1; gox=x;goz=z; }
 static int goalar,nomates; static void goalr(const char*t,int a,int x,int z){ goal(t,x,z); goalar=a; if(a!=area)goalon=2; }

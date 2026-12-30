@@ -35,6 +35,7 @@ static void textr(const Can*c,int x,int y,int v,int col){ char b[8];num(v,b);tex
 FAST static void window(const Can*c,int x,int y,int w,int h){ rect(c,x+2,y,w-4,h,2); rect(c,x,y+2,w,h-4,2); rect(c,x+1,y+1,w-2,h-2,2); rect(c,x+2,y+1,w-4,1,7); rect(c,x+2,y+h-2,w-4,1,6); rect(c,x+1,y+2,1,h-4,7); rect(c,x+w-2,y+2,1,h-4,6); int n=h-4; for(int j=0;j<n;j++){ int q=j*5/n; rect(c,x+2,y+2+j,w-4,1,q==0?5:q==1?(j&1?4:5):q==2?4:q==3?(j&1?3:4):3); } }
 // a slanted bar, like a page marker; the chosen one is gold
 FAST static void slab(const Can*c,int x,int y,int w,int h,int top,int bot,int edge){ if(h>18){ rect(c,x+2,y,w-4,h,edge); rect(c,x,y+2,w,h-4,edge); rect(c,x+1,y+1,w-2,h-2,edge); for(int j=1;j<h-1;j++){ int q=j<2||j>h-3?2:1; rect(c,x+q,y+j,w-q*2,1,j<h/2?top:bot); } return; } for(int j=0;j<h;j++){ int L=x+(h-1-j)/3,R=x+w+(h-1-j)/3; rect(c,L,y+j,R-L,1,j==0||j==h-1?edge:j<h/2?top:bot); rect(c,L,y+j,1,1,edge); rect(c,R-1,y+j,1,1,edge); } }
+FAST static void uirow(const Can*c,int x,int y,int w,int h,int selected,int disabled){ if(disabled){ slab(c,x,y,w,h,3,2,6); if(selected)rect(c,x+2,y+h-1,w-4,1,8); } else if(selected)slab(c,x,y,w,h,9,14,8); else slab(c,x,y,w,h,5,3,6); }
 static void barv(const Can*c,int x,int y,int w,int h,int v,int m,int col){ int k=v<=0?0:v>=m?w:(v*w+m-1)/m; if(k)rect(c,x,y,k,h,col); if(k<w)rect(c,x+k,y,w-k,h,15); }
 // ---- sound: music is unpacked a frame at a time while the picture is drawn; effects are played as they are
 #define SND(n) extern const s8 n[],n##_end[];
