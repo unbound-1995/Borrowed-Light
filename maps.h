@@ -1,0 +1,38 @@
+// made by maps.py
+typedef struct{const u8*g;const u16*p;s16 w,h;u16 k;}Pic; // k: how far the picture was shrunk, in 256ths
+extern const u8 mp_world[]; extern const u16 mp_world_p[];
+static const struct{u8 a,x,y;}wm[]={{RM_HOME,22,107},{RM_STREET,34,97},{RM_ORSO,33,115},{RM_SQUARE,49,101},{RM_YARD,57,117},{RM_STAIR,50,85},{RM_LAMPTOP,50,69},{RM_CHUTE1,74,123},{RM_CHUTE2,90,124},{29,110,118},{RM_KILN,110,104},{RM_CAMP,133,125},{4,156,112},{RM_TAMSIN,180,121},{RM_MILL,184,104},{RM_TENTH,158,128},{RM_HOLLOW,138,94},{RM_SOREN,155,95},{RM_TUNNEL,120,93},{30,138,71},{RM_CHAPEL,158,72},{RM_GARDEN,126,51},{RM_TERRACE,126,37},{31,168,43},{RM_MIRROR,182,33},{RM_DOWN1,198,55},{RM_DOWN2,211,65},{RM_DOWN3,217,78},{RM_DUEL,221,92},{RM_THRONE,224,107}};
+static const u8 roadp[]={27,104,30,101,34,103,33,107,40,99,43,100,51,107,53,110,49,95,50,91,50,79,50,75,62,120,66,121,80,123,84,123,96,124,100,123,104,121,111,112,116,121,119,122,123,123,127,124,138,121,141,119,144,116,148,115,161,115,165,117,168,118,173,120,162,109,166,108,169,107,173,106,177,105,157,118,157,122,152,107,150,104,147,101,144,98,144,94,148,95,132,94,128,93,139,88,139,84,139,80,139,76,144,72,148,73,152,73,136,65,134,61,132,58,129,55,126,45,133,37,136,37,141,37,144,37,148,38,152,38,156,39,160,40,173,40,177,38,173,46,177,48,181,50,184,51,188,53,192,54,203,59,206,61,214,71,219,84,222,98,223,102}; static const struct{u8 a,b;u16 o,e;}road[]={{0,1,0,2},{1,2,2,4},{1,3,4,6},{3,4,6,8},{3,5,8,10},{5,6,10,12},{4,7,12,14},{7,8,14,16},{8,9,16,19},{9,10,19,20},{9,11,20,24},{11,12,24,28},{12,13,28,32},{12,14,32,37},{12,15,37,39},{12,16,39,43},{16,17,43,45},{16,18,45,47},{16,19,47,51},{19,20,51,54},{19,21,54,58},{21,22,58,59},{22,23,59,67},{23,24,67,69},{23,25,69,75},{25,26,75,77},{26,27,77,78},{27,28,78,79},{28,29,79,81}};
+extern const u8 mp_rHOME[]; extern const u16 mp_rHOME_p[];
+extern const u8 mp_rSTREET[]; extern const u16 mp_rSTREET_p[];
+extern const u8 mp_rSQUARE[]; extern const u16 mp_rSQUARE_p[];
+extern const u8 mp_rYARD[]; extern const u16 mp_rYARD_p[];
+extern const u8 mp_rORSO[]; extern const u16 mp_rORSO_p[];
+extern const u8 mp_rSTAIR[]; extern const u16 mp_rSTAIR_p[];
+extern const u8 mp_rLAMPTOP[]; extern const u16 mp_rLAMPTOP_p[];
+extern const u8 mp_rCHUTE1[]; extern const u16 mp_rCHUTE1_p[];
+extern const u8 mp_rCHUTE2[]; extern const u16 mp_rCHUTE2_p[];
+extern const u8 mp_rCAMP[]; extern const u16 mp_rCAMP_p[];
+extern const u8 mp_rTAMSIN[]; extern const u16 mp_rTAMSIN_p[];
+extern const u8 mp_rHOLLOW[]; extern const u16 mp_rHOLLOW_p[];
+extern const u8 mp_rSOREN[]; extern const u16 mp_rSOREN_p[];
+extern const u8 mp_rTUNNEL[]; extern const u16 mp_rTUNNEL_p[];
+extern const u8 mp_rGARDEN[]; extern const u16 mp_rGARDEN_p[];
+extern const u8 mp_rTERRACE[]; extern const u16 mp_rTERRACE_p[];
+extern const u8 mp_rDOWN1[]; extern const u16 mp_rDOWN1_p[];
+extern const u8 mp_rDOWN2[]; extern const u16 mp_rDOWN2_p[];
+extern const u8 mp_rDOWN3[]; extern const u16 mp_rDOWN3_p[];
+extern const u8 mp_rDUEL[]; extern const u16 mp_rDUEL_p[];
+extern const u8 mp_rTHRONE[]; extern const u16 mp_rTHRONE_p[];
+extern const u8 mp_rTENTH[]; extern const u16 mp_rTENTH_p[];
+extern const u8 mp_rKILN[]; extern const u16 mp_rKILN_p[];
+extern const u8 mp_rMILL[]; extern const u16 mp_rMILL_p[];
+extern const u8 mp_rCHAPEL[]; extern const u16 mp_rCHAPEL_p[];
+extern const u8 mp_rMIRROR[]; extern const u16 mp_rMIRROR_p[];
+static const Pic roompic[]={{mp_rHOME,mp_rHOME_p,146,106,146},{mp_rSTREET,mp_rSTREET_p,182,106,79},{mp_rSQUARE,mp_rSQUARE_p,166,106,66},{mp_rYARD,mp_rYARD_p,174,106,82},{mp_rORSO,mp_rORSO_p,146,106,146},{mp_rSTAIR,mp_rSTAIR_p,116,106,60},{mp_rLAMPTOP,mp_rLAMPTOP_p,130,106,74},{mp_rCHUTE1,mp_rCHUTE1_p,200,106,86},{mp_rCHUTE2,mp_rCHUTE2_p,146,106,75},{mp_rCAMP,mp_rCAMP_p,168,106,96},{mp_rTAMSIN,mp_rTAMSIN_p,178,106,77},{mp_rHOLLOW,mp_rHOLLOW_p,180,106,72},{mp_rSOREN,mp_rSOREN_p,140,106,140},{mp_rTUNNEL,mp_rTUNNEL_p,148,106,85},{mp_rGARDEN,mp_rGARDEN_p,162,106,65},{mp_rTERRACE,mp_rTERRACE_p,138,106,71},{mp_rDOWN1,mp_rDOWN1_p,156,105,89},{mp_rDOWN2,mp_rDOWN2_p,154,106,99},{mp_rDOWN3,mp_rDOWN3_p,152,106,87},{mp_rDUEL,mp_rDUEL_p,164,106,85},{mp_rTHRONE,mp_rTHRONE_p,140,106,66},{mp_rTENTH,mp_rTENTH_p,138,106,71},{mp_rKILN,mp_rKILN_p,160,106,83},{mp_rMILL,mp_rMILL_p,152,106,87},{mp_rCHAPEL,mp_rCHAPEL_p,142,106,73},{mp_rMIRROR,mp_rMIRROR_p,152,106,87}};
+extern const u8 mp_lASH[]; extern const u16 mp_lASH_p[];
+extern const u8 mp_lGREY[]; extern const u16 mp_lGREY_p[];
+extern const u8 mp_lSNOW[]; extern const u16 mp_lSNOW_p[];
+extern const u8 mp_lGLASS[]; extern const u16 mp_lGLASS_p[];
+extern const u8 mp_book[]; extern const u16 mp_book_p[];
+static const Pic landpic[]={{mp_lASH,mp_lASH_p,128,256,128},{mp_lGREY,mp_lGREY_p,128,256,128},{mp_lSNOW,mp_lSNOW_p,128,256,128},{mp_lGLASS,mp_lGLASS_p,128,256,128}}; static const Pic worldpic={mp_world,mp_world_p,240,160,256},bookpic={mp_book,mp_book_p,240,160,256};
