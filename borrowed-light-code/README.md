@@ -26,5 +26,8 @@ Everything is plain C, compiled as one program from `src/game.c`, which includes
 
 ## Building
 `build.sh` makes the .gba with `arm-none-eabi-gcc` and Python 3. It also needs the packed pictures and sound
-(`build/d`), which are not in this copy because they are large and not readable as code. The paths inside the scripts
-point to `/home/claude/game`, so change those first if you build it yourself.
+in `build/d`. Run it from any directory with `sh borrowed-light-code/build.sh` after copying the packed `d` folder
+from `borrowed-light-assets/build` into `borrowed-light-code/build`.
+
+For a hosted test build, push to `main` or start the **Build test ROM** workflow from GitHub's Actions tab. Download the
+`borrowed-light-test-rom` artifact from the finished run.

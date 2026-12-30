@@ -1,0 +1,32 @@
+name: Build test ROM
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install GBA toolchain
+        run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi python3
+
+      - name: Build ROM
+        run: |
+          mkdir -p borrowed-light-code/build
+          cp -a borrowed-light-assets/build/d borrowed-light-code/build/
+          cd borrowed-light-code
+          sh build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: borrowed-light-test-rom
+          path: borrowed-light-code/build/game.gba
+          if-no-files-found: error
+          retention-days: 7

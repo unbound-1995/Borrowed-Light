@@ -1,6 +1,6 @@
 # sh build.sh [extra compiler flags] ; result in build/$OUT
 set -e
-cd /home/claude/game; O=${OUT:-game}
+cd "$(dirname "$0")"; O=${OUT:-game}
 python3 -c "
 import math
 open('build/d/s_walk.pcm','wb').write(bytes(int(((x^128)-128)*.4)&255 for x in open('build/d/s_step.pcm','rb').read())) # quiet footsteps

@@ -130,7 +130,7 @@ static void loaduisprites(void){
   for(int y=0;y<32;y++)for(int x=0;x<64;x++){int X=2*x-63,Y=4*y-62;if(X*X+Y*Y<62*62)sprtile(784+(y>>3)*8+(x>>3),x,y,1);}
   for(int y=0;y<16;y++)for(int x=0;x<32;x++){int X=2*x-31,Y=5*y-37;if(X*X+Y*Y<27*27)sprtile(816+(y>>3)*4+(x>>3),x,y,1);}
   for(int y=0;y<12;y++)for(int x=0;x<16;x++){int d=x<8?7-x:x-8; int w=y<4?y+3:11-y; if(w>7)w=7; if(d<w)sprtile(824+(y>>3)*2+(x>>3),x,y,d>=w-1||y==0||y==11?1:(x<8&&y<7)?2:4);}
-  for(int a=0;a<6;a++)for(int b=0;b<6;b++){int e=a==0||a==5||b==0||b==5; if(!((a==0||a==5)&&(b==0||b==5))){sprtile(830,1+a,1+b,e?1:4);sprtile(831,1+a,1+b,e?1:5);}} sprtile(828,3,3,14);sprtile(828,4,3,11);sprtile(828,3,4,9);sprtile(829,3,3,8);
+  { static const u8 arrow[8]={0x18,0x3C,0x7E,0x18,0x18,0x18,0x18,0},core[8]={0,0x18,0x3C,0,0x18,0x18,0,0},goal[8]={0,0x18,0x3C,0x7E,0x3C,0x18,0,0},gcore[8]={0,0,0x18,0x3C,0x18,0,0,0}; for(int d=0;d<4;d++)for(int y=0;y<8;y++)for(int x=0;x<8;x++)if(arrow[y]&(1<<x)){ int X=d==0?x:d==1?7-y:d==2?7-x:y,Y=d==0?y:d==1?x:d==2?7-y:7-x; sprtile(840+d,X,Y,1); if(core[y]&(1<<x))sprtile(840+d,X,Y,4); } for(int y=0;y<8;y++)for(int x=0;x<8;x++)if(goal[y]&(1<<x))sprtile(831,x,y,gcore[y]&(1<<x)?5:1); } sprtile(828,3,3,14);sprtile(828,4,3,11);sprtile(828,3,4,9);sprtile(829,3,3,8);
   for(int i=0;i<28;i++){ash[i].x=rnd(4096);ash[i].y=rnd(2200);ash[i].vx=0;ash[i].vy=5+rnd(9);} }
 static const u8 FOGW[]={0,0,0,0,0,0,1,0}; static const u8 ASHP[]={PGOLD,PGOLD,PGOLD,PGOLD,4,PBLUE,PGOLD,PDARK};
 static void hudmap(void){ for(int i=0;i<1024;i++)R16(0x6003800+i*2)=0; for(int i=0;i<8;i++)R32(0x6000000+i*4)=0; for(int y=0;y<7;y++)for(int x=0;x<30;x++)R16(0x6003800+((y+13)*32+x)*2)=1+y*30+x; for(int y=0;y<3;y++)for(int x=0;x<30;x++)R16(0x6003800+(y*32+x)*2)=211+y*30+x; }
